@@ -73,7 +73,6 @@
     $('#played-lede').textContent = $('[data-lede]', project).textContent;
     const img = $('#played-img');
     img.src = project.dataset.img;
-    img.classList.toggle('from-top', project.dataset.fit === 'top');
     const more = Object.assign(document.createElement('a'), { className: 'btn quiet', href: card.hash, textContent: 'Read more' });
     $('#played-links').replaceChildren(...[...$('[data-links]', project).children].map(n => n.cloneNode(true)), more);
     intro.hidden = true;
@@ -112,19 +111,21 @@
       look(b.left + b.width / 2, b.top);
     });
     card.addEventListener('blur', () => tint());
-    card.addEventListener('click', e => {
+    li.addEventListener('click', e => {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
       if (!dragged || e.detail === 0) play(li);
     });
     // Mouse only: on touch, the same gesture scrolls the page or the hand.
-    card.addEventListener('pointerdown', e => {
+    li.addEventListener('pointerdown', e => {
       dragged = false;
       if (e.pointerType === 'mouse' && e.button === 0) drag = { li, x: e.clientX, y: e.clientY };
     });
   }
   addEventListener('pointermove', e => {
     if (!drag) return;
+    // The button was released where we couldn't see it, such as outside the window.
+    if (!(e.buttons & 1)) return drop(e);
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (!dragged && Math.hypot(dx, dy) < 8) return;
     dragged = true;
@@ -142,6 +143,7 @@
   };
   addEventListener('pointerup', drop);
   addEventListener('pointercancel', drop);
+  addEventListener('blur', drop);
 
   // ---------- Ventureville viewer ----------
   const G = 'assets/game/';
