@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>imgwatcher, solo game developer</title>
+<meta name="description" content="imgwatcher is a solo game developer making the dark-fantasy deckbuilder Project Ventureville, and a general developer building web and mobile apps.">
+<meta name="theme-color" content="#0e4a54">
+<meta property="og:title" content="imgwatcher, solo game developer">
+<meta property="og:description" content="A dark-fantasy deckbuilder, and the web and mobile apps in between.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/eye.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/grenze-gotisch-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="js/main.js" defer></script>
+<script src="js/backlog.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#ventureville">Skip to projects</a>
+
+<header class="top">
+  <a class="mark" href="#top" aria-label="imgwatcher, top of page"><img src="assets/eye.svg" alt="" width="40" height="40"></a>
+  <nav aria-label="Main">
+    <a href="#ventureville">The game</a>
+    <a href="#apps">Apps</a>
+    <a href="#toolkit">Toolkit</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+<section class="table hero" id="top">
+  <div class="stage">
+    <div class="intro" id="intro">
+      <div>
+        <h1>imgwatcher</h1>
+        <p class="pitch">Solo game developer and general developer. I’m making a dark-fantasy deckbuilder on my own, and I build web and mobile apps in between.</p>
+        <p class="cue">This is my hand. Play a card to see the project.</p>
+      </div>
+      <div class="watcher" id="watcher" aria-hidden="true"></div>
+    </div>
+    <article class="played" id="played" tabindex="-1" aria-labelledby="played-title" hidden>
+      <div class="played-art"><img id="played-img" alt=""></div>
+      <div class="played-text">
+        <h2 id="played-title"></h2>
+        <p id="played-lede"></p>
+        <div class="actions" id="played-links"></div>
+        <button class="back" id="played-back" type="button">Return card to hand</button>
+      </div>
+    </article>
+  </div>
+
+  <ul class="hand" id="hand" aria-label="Projects">
+    <li style="--c:#7c2333;--r:-13deg;--y:44px"><a class="card" href="#ventureville" draggable="false">
+      <span class="card-name">Ventureville</span>
+      <img src="assets/game/forbidden-forest-still.webp" alt="" draggable="false">
+      <span class="card-kind">Game</span>
+      <span class="card-text">Fight with cards. Break bodies, or minds.</span></a></li>
+    <li style="--c:#2d3ba3;--r:-6.5deg;--y:13px"><a class="card" href="#bpa" draggable="false">
+      <span class="card-name">Project Assistance</span>
+      <img src="assets/work/bpa-dashboard.webp" alt="" draggable="false">
+      <span class="card-kind">Web app</span>
+      <span class="card-text">Reveal which projects are over budget.</span></a></li>
+    <li style="--c:#256a94;--r:0deg;--y:0px"><a class="card" href="#internat" draggable="false">
+      <span class="card-name">Internat</span>
+      <img src="assets/work/internat-admin.webp" alt="" draggable="false">
+      <span class="card-kind">Offline app</span>
+      <span class="card-text">Take the roll call with no signal. Sync later.</span></a></li>
+    <li style="--c:#1c2b52;--r:6.5deg;--y:13px"><a class="card" href="#caftan" draggable="false">
+      <span class="card-name">Caftan Halima</span>
+      <img class="from-top" src="assets/work/caftan-home-fr.webp" alt="" draggable="false">
+      <span class="card-kind">Mobile shop</span>
+      <span class="card-text">Pick a kaftan. Order it on WhatsApp.</span></a></li>
+    <li style="--c:#46296b;--r:13deg;--y:44px"><a class="card" href="#site" draggable="false">
+      <span class="card-name">Game website</span>
+      <img src="assets/work/ventureville-site.webp" alt="" draggable="false">
+      <span class="card-kind">Website</span>
+      <span class="card-text">Opens like the game’s own main menu.</span></a></li>
+  </ul>
+</section>
+
+<section class="game" id="ventureville" data-img="assets/game/battle-great-beast.webp" data-color="#e0506a">
+  <div class="wrap">
+    <div class="game-head">
+      <div>
+        <h2 data-title>Project Ventureville</h2>
+        <p class="lede" data-lede>A dark-fantasy deckbuilder RPG, made solo in Godot. You choose an Essence, wake up alone in the Forbidden Forest, and fight your way west one card at a time.</p>
+        <div class="actions" data-links>
+          <a class="btn" href="https://imgwatcher.itch.io/project-ventureville">Download free on itch.io</a>
+        </div>
+        <p class="note">Version 0.0.9 pre-alpha, for Windows 10 and 11.</p>
+      </div>
+      <img class="logo" src="assets/game/logo.webp" width="520" height="520" alt="Ventureville logo" loading="lazy">
+    </div>
+
+    <div class="viewer" id="viewer">
+      <figure>
+        <div class="screen">
+          <img id="view-img" src="assets/game/battle-great-beast.webp" width="1600" height="900" alt="Battle against a three-headed wolf, with a hand of red cards at the bottom">
+          <button type="button" id="view-play" class="btn" hidden>Play clip</button>
+        </div>
+        <figcaption id="view-cap"><strong>The Three-headed Great Beast.</strong> It waits at the bottom of a cliff. Attack while it stalks you and its next blow lands harder.</figcaption>
+      </figure>
+      <div class="thumbs" id="thumbs" role="group" aria-label="Screenshots and clips"></div>
+    </div>
+
+    <div class="game-notes">
+      <div>
+        <h3>Two ways to lose a fight</h3>
+        <p>Everyone has HP and Sanity. Psychic attacks wound both, so a deck can win by breaking a body or a mind.</p>
+      </div>
+      <div>
+        <h3>Three Essences to play</h3>
+        <p>The Blood Magus pays for power in HP. The Voice Magus predicts and steals enemy moves. The Dark Magus lets everything decay.</p>
+      </div>
+      <div>
+        <h3>A world between battles</h3>
+        <p>Walk from the forest to the village of Briarwick and the Western Outpost. Take quests, learn from mentors, or talk an enemy into standing down.</p>
+      </div>
+    </div>
+
+    <h3 class="log-title">Five weeks of releases</h3>
+    <ol class="log" tabindex="0" aria-label="Release history">
+      <li><b>0.0.3</b><time datetime="2026-11-04">4 Nov 2026</time><span>Main menu, card rewards and the first campaign</span></li>
+      <li><b>0.0.5</b><time datetime="2026-11-05">5 Nov 2026</time><span>The Forbidden Forest overworld and the Black Knight</span></li>
+      <li><b>0.0.6</b><time datetime="2026-11-10">10 Nov 2026</time><span>Story intro, quests and Briarwick village</span></li>
+      <li><b>0.0.7</b><time datetime="2026-11-15">15 Nov 2026</time><span>Mentors, guided battles and technique shops</span></li>
+      <li><b>0.0.8</b><time datetime="2026-11-23">23 Nov 2026</time><span>The Western Outpost and its Magic Knights</span></li>
+      <li><b>0.0.9</b><time datetime="2026-12-09">9 Dec 2026</time><span>The Dark Magus, 46 new cards and the Sand Worm</span></li>
+    </ol>
+
+    <p class="artists">Some of the game’s art is still an AI-made placeholder, and the tilesets, music and sounds come from the creators credited on the game’s page. I’m replacing the placeholders. <a href="#contact">If you draw or paint, get in touch.</a></p>
+  </div>
+</section>
+
+<section class="apps" id="apps">
+  <div class="wrap">
+    <h2 class="section-title">Apps that aren’t games</h2>
+
+    <article class="app" id="bpa" data-img="assets/work/bpa-dashboard.webp" data-color="#6f7dff">
+      <div class="shots wide-phone">
+        <img class="wide" src="assets/work/bpa-dashboard.webp" width="1440" height="900" loading="lazy" alt="Dashboard showing budget used, projects and an agenda of overdue tasks">
+        <img class="phone" src="assets/work/bpa-assistant.webp" width="600" height="1071" loading="lazy" alt="Assistant panel answering which projects are over budget">
+      </div>
+      <div class="app-text">
+        <h3 data-title>Business Project Assistance</h3>
+        <p class="lede" data-lede>One place for a team’s budgets, expenses, tasks, trips and stock, with an assistant that answers questions about them.</p>
+        <ul>
+          <li>The assistant shows which figures each answer is based on, and only drafts changes.</li>
+          <li>Trips can carry a route and an estimated fuel cost, using current fuel prices.</li>
+          <li>Owners, managers, contributors and viewers each get their own permissions.</li>
+        </ul>
+        <p class="stack">React, TypeScript, Flask, PostgreSQL, Docker</p>
+        <p class="live">Live online. The link isn’t public.</p>
+        <div class="actions" data-links></div>
+      </div>
+    </article>
+
+    <article class="app flip" id="internat" data-img="assets/work/internat-admin.webp" data-color="#5bb4e6">
+      <div class="shots wide-phone">
+        <img class="wide" src="assets/work/internat-admin.webp" width="1440" height="900" loading="lazy" alt="Dormitory dashboard in French with students, free beds, exits and meals">
+        <img class="phone" src="assets/work/internat-rollcall.webp" width="600" height="1231" loading="lazy" alt="Nightly roll call on a phone, with a button for each student’s status">
+      </div>
+      <div class="app-text">
+        <h3 data-title>Internat</h3>
+        <p class="lede" data-lede>Dormitory management for a boarding school. Supervisors take the nightly roll call on their phones, even where there’s no signal.</p>
+        <ul>
+          <li>Roll calls, gate movements and reports are saved on the phone and sent once it’s back online. A retry never counts twice.</li>
+          <li>Admins, supervisors, students and the kitchen each see only what they need.</li>
+          <li>Everything works in French and in Arabic, right to left.</li>
+        </ul>
+        <p class="stack">Flutter, Flask, SQLite</p>
+        <div class="actions" data-links><a class="btn" href="https://github.com/Imglistener/StudentManagementProject">View code on GitHub</a></div>
+      </div>
+    </article>
+
+    <article class="app" id="caftan" data-img="assets/work/caftan-product.webp" data-fit="top" data-color="#e6b85c">
+      <div class="shots phones">
+        <img src="assets/work/caftan-home-ar.webp" width="600" height="1231" loading="lazy" alt="Shop home screen in Darija, with kaftans in arch-shaped frames">
+        <img src="assets/work/caftan-product.webp" width="600" height="1231" loading="lazy" alt="Product page for a pearl grey kaftan with an order button">
+        <img src="assets/work/caftan-home-fr.webp" width="600" height="1231" loading="lazy" alt="The same home screen in French">
+      </div>
+      <div class="app-text">
+        <h3 data-title>Caftan Halima</h3>
+        <p class="lede" data-lede>A catalogue app for a traditional clothing boutique in Tangier. Customers browse, pick a size and colour, and order on WhatsApp.</p>
+        <ul>
+          <li>The owner adds products and photos from a phone, inside the same app.</li>
+          <li>The last catalogue stays available offline.</li>
+          <li>Darija comes first, and French is one tap away.</li>
+        </ul>
+        <p class="stack">Flutter, Supabase</p>
+        <p class="live">Live online. The link isn’t public.</p>
+        <div class="actions" data-links></div>
+      </div>
+    </article>
+
+    <article class="app flip" id="site" data-img="assets/work/ventureville-site.webp" data-color="#b58cf0">
+      <div class="shots">
+        <img class="wide" src="assets/work/ventureville-site.webp" width="1440" height="900" loading="lazy" alt="Website opening screen styled as the game’s main menu">
+      </div>
+      <div class="app-text">
+        <h3 data-title>The Ventureville website</h3>
+        <p class="lede" data-lede>A site for the game that opens like its main menu, then walks through the Essences, the status effects and every patch note.</p>
+        <p class="stack">React, Vite, Cloudflare</p>
+        <div class="actions" data-links></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="table toolkit" id="toolkit">
+  <div class="wrap">
+    <h2 class="section-title">The deck I build with</h2>
+    <p class="lede">Every card is a tool I used on the projects above. Clear the backlog before it wears you down.</p>
+
+    <div class="battle" id="battle" hidden>
+      <div class="foe">
+        <div class="pile" id="pile" aria-hidden="true"></div>
+        <div>
+          <h3>The Backlog</h3>
+          <div class="bar foe-bar"><i id="foe-fill"></i><span id="foe-hp"></span></div>
+          <p class="intent" id="intent"></p>
+        </div>
+      </div>
+      <div class="me">
+        <div class="bar me-bar"><i id="me-fill"></i><span id="me-hp"></span></div>
+        <p id="energy" class="energy"></p>
+        <button type="button" class="btn" id="end-turn">End turn</button>
+      </div>
+      <p class="battle-log" id="battle-log" role="status"></p>
+      <div class="tools" id="tools"></div>
+    </div>
+
+    <dl class="tool-list">
+      <div><dt>Games</dt><dd>Godot 4, GDScript, shaders</dd></div>
+      <div><dt>Web and mobile</dt><dd>React, TypeScript, Vite, Flutter</dd></div>
+      <div><dt>Servers and data</dt><dd>Python, Flask, PostgreSQL, SQLite, Supabase</dd></div>
+      <div><dt>Shipping</dt><dd>Docker, Cloudflare, itch.io</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Need a game mechanic, an app, or a reason to draw monsters?</h2>
+    <div class="ways">
+      <div><span>Email</span><a href="mailto:imgwatcherbuisiness@gmail.com">imgwatcherbuisiness@gmail.com</a><button type="button" data-copy="imgwatcherbuisiness@gmail.com">Copy email</button></div>
+      <div><span>Discord</span><b>imgwatcher</b><button type="button" data-copy="imgwatcher">Copy username</button></div>
+      <div><span>Games</span><a href="https://imgwatcher.itch.io">imgwatcher.itch.io</a></div>
+      <div><span>Code</span><a href="https://github.com/Imglistener">github.com/Imglistener</a></div>
+    </div>
+    <p class="sr" role="status" id="copied"></p>
+  </div>
+</section>
+</main>
+</body>
+</html>
